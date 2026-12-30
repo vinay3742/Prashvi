@@ -2,4 +2,10 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
+
+
+    alias(libs.plugins.devtools.ksp) apply false //version "2.3.4"
+    id("com.google.dagger.hilt.android") version "2.60.1" apply false
+
+
 }
