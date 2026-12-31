@@ -50,7 +50,7 @@ fun HomeScreen(navController: NavController){
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 OutlinedButton(onClick = {navController.navigate(Screens.Test.route)}) { Text("Join", fontSize = 18.sp)}
-                OutlinedButton(onClick = {}) { Text("Results", fontSize = 18.sp)}
+                OutlinedButton(onClick = {navController.navigate(Screens.Result.route)}) { Text("Results", fontSize = 18.sp)}
                 OutlinedButton(onClick = {}) { Text("Saved Test", fontSize = 18.sp)}
             }
         }

@@ -5,6 +5,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.vnay.prashvi.screens.home.HomeScreen
+import com.vnay.prashvi.screens.result.ResultScreen
 import com.vnay.prashvi.screens.test.TestScreen
 
 @Composable
@@ -20,6 +21,9 @@ fun AppNavGraph() {
         }
         composable(Screens.Test.route){
             TestScreen()
+        }
+        composable(Screens.Result.route) {
+            ResultScreen()
         }
     }
 }
