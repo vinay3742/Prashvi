@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.vnay.prashvi.screens.classroom.JoinRoomBottomSheet
 import com.vnay.prashvi.screens.home.HomeScreen
 import com.vnay.prashvi.screens.result.ResultScreen
 import com.vnay.prashvi.screens.test.TestScreen

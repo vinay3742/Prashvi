@@ -19,17 +19,23 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.vnay.prashvi.navigation.Screens
+import com.vnay.prashvi.screens.classroom.JoinRoomBottomSheet
 
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun HomeScreen(navController: NavController){
+    var showJoinSheet by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -49,10 +55,17 @@ fun HomeScreen(navController: NavController){
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                OutlinedButton(onClick = {navController.navigate(Screens.Test.route)}) { Text("Join", fontSize = 18.sp)}
+                OutlinedButton(onClick = { showJoinSheet = true }) { Text("Join", fontSize = 18.sp)}
                 OutlinedButton(onClick = {navController.navigate(Screens.Result.route)}) { Text("Results", fontSize = 18.sp)}
-                OutlinedButton(onClick = {}) { Text("Saved Test", fontSize = 18.sp)}
+                OutlinedButton(onClick = {navController.navigate(Screens.Test.route)}) { Text("Saved Test", fontSize = 18.sp)}
             }
         }
+    }
+
+    if(showJoinSheet){
+        JoinRoomBottomSheet(
+            onDismiss = {showJoinSheet = false},
+            onJoin = {roomId,password -> Unit }
+        )
     }
 }
