@@ -23,12 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import com.vnay.prashvi.navigation.Screens
 
 @OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
-@Preview(showSystemUi = true)
 @Composable
-fun HomeScreen(){
+fun HomeScreen(navController: NavController){
     Scaffold(
         topBar = {
             TopAppBar(
@@ -48,7 +49,7 @@ fun HomeScreen(){
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                OutlinedButton(onClick = {}) { Text("Join", fontSize = 18.sp)}
+                OutlinedButton(onClick = {navController.navigate(Screens.Test.route)}) { Text("Join", fontSize = 18.sp)}
                 OutlinedButton(onClick = {}) { Text("Results", fontSize = 18.sp)}
                 OutlinedButton(onClick = {}) { Text("Saved Test", fontSize = 18.sp)}
             }
