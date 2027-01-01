@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedButton
@@ -26,14 +27,17 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 
 
-@Preview(showSystemUi = true)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Classroom(){
-
+fun Classroom(
+    roomId:String, roomPassword:String,
+    navController: NavController
+){
+    var isRoomFound by remember { mutableStateOf(false) }
     Scaffold(
         topBar = {
             TopAppBar(
@@ -46,6 +50,19 @@ fun Classroom(){
             )
         }
     ) { innerPadding->
-
+        if(isRoomFound){
+            // room ui with test details and join test button
+        }else{
+            Column(
+                modifier = Modifier.fillMaxSize().padding(innerPadding),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        }
     }
 }
+
+@Composable
+fun RoomDetail(roomDetails:RoomDetail){}
